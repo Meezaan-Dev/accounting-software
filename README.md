@@ -105,6 +105,9 @@ npm run lint
 npm run build
 ```
 
+The application targets the current stable Next.js release rather than a
+canary build so production deployments receive supported security patches.
+
 The rules tests verify unauthenticated denial, owner access, cross-user denial,
 company isolation, representative valid writes, and malformed write rejection.
 
