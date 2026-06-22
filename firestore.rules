@@ -1,0 +1,299 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function hasAuditFields() {
+      return request.resource.data.createdAt is timestamp
+        && request.resource.data.updatedAt is timestamp;
+    }
+
+    function hasCompanyFields() {
+      return request.resource.data.keys().hasOnly([
+        'name',
+        'registrationNumber',
+        'vatNumber',
+        'address',
+        'email',
+        'phone',
+        'website',
+        'logoUrl',
+        'bankName',
+        'accountHolder',
+        'accountNumber',
+        'branchCode',
+        'accountType',
+        'bankReference',
+        'defaultQuotationTerms',
+        'defaultInvoiceTerms',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.registrationNumber is string
+      && request.resource.data.vatNumber is string
+      && request.resource.data.address is string
+      && request.resource.data.email is string
+      && request.resource.data.phone is string
+      && (!('website' in request.resource.data)
+        || request.resource.data.website is string)
+      && (!('logoUrl' in request.resource.data)
+        || (request.resource.data.logoUrl is string
+          && request.resource.data.logoUrl.size() < 300000))
+      && request.resource.data.bankName is string
+      && (!('accountHolder' in request.resource.data)
+        || request.resource.data.accountHolder is string)
+      && request.resource.data.accountNumber is string
+      && request.resource.data.branchCode is string
+      && (!('accountType' in request.resource.data)
+        || request.resource.data.accountType is string)
+      && (!('bankReference' in request.resource.data)
+        || request.resource.data.bankReference is string)
+      && request.resource.data.defaultQuotationTerms is string
+      && request.resource.data.defaultInvoiceTerms is string
+      && hasAuditFields();
+    }
+
+    function hasContactFields() {
+      return request.resource.data.keys().hasOnly([
+        'name',
+        'companyName',
+        'email',
+        'phone',
+        'vatNumber',
+        'address',
+        'notes',
+        'balance',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.companyName is string
+      && request.resource.data.email is string
+      && request.resource.data.phone is string
+      && request.resource.data.vatNumber is string
+      && request.resource.data.address is string
+      && request.resource.data.notes is string
+      && request.resource.data.balance is number
+      && hasAuditFields();
+    }
+
+    function hasJobFields() {
+      return request.resource.data.keys().hasOnly([
+        'name',
+        'customerId',
+        'status',
+        'description',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && request.resource.data.customerId is string
+      && request.resource.data.status in ['active', 'completed', 'on_hold']
+      && request.resource.data.description is string
+      && hasAuditFields();
+    }
+
+    function hasDocumentFields() {
+      return request.resource.data.keys().hasOnly([
+        'type',
+        'customerId',
+        'jobId',
+        'documentNumber',
+        'issueDate',
+        'dueDate',
+        'expiryDate',
+        'status',
+        'vatMode',
+        'lines',
+        'subtotal',
+        'vatTotal',
+        'grandTotal',
+        'amountPaid',
+        'amountOutstanding',
+        'termsSnapshot',
+        'companySnapshot',
+        'customerSnapshot',
+        'finalizedAt',
+        'linkedSourceIds',
+        'pdfStoragePath',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.type in [
+        'quotation',
+        'sales_order',
+        'deposit_invoice',
+        'invoice'
+      ]
+      && request.resource.data.customerId is string
+      && request.resource.data.customerId.size() > 0
+      && request.resource.data.jobId is string
+      && request.resource.data.documentNumber is string
+      && request.resource.data.documentNumber.size() > 0
+      && request.resource.data.issueDate is string
+      && request.resource.data.dueDate is string
+      && (!('expiryDate' in request.resource.data)
+        || request.resource.data.expiryDate is string)
+      && request.resource.data.status in [
+        'draft',
+        'sent',
+        'accepted',
+        'invoiced',
+        'part_paid',
+        'paid',
+        'overdue'
+      ]
+      && request.resource.data.vatMode in ['exclusive', 'inclusive', 'none']
+      && request.resource.data.lines is list
+      && request.resource.data.lines.size() > 0
+      && request.resource.data.subtotal is number
+      && request.resource.data.vatTotal is number
+      && request.resource.data.grandTotal is number
+      && request.resource.data.amountPaid is number
+      && request.resource.data.amountOutstanding is number
+      && request.resource.data.termsSnapshot is string
+      && (!('companySnapshot' in request.resource.data)
+        || request.resource.data.companySnapshot == null
+        || request.resource.data.companySnapshot is map)
+      && (!('customerSnapshot' in request.resource.data)
+        || request.resource.data.customerSnapshot == null
+        || request.resource.data.customerSnapshot is map)
+      && (!('finalizedAt' in request.resource.data)
+        || request.resource.data.finalizedAt is string)
+      && request.resource.data.linkedSourceIds is list
+      && request.resource.data.pdfStoragePath is string
+      && hasAuditFields();
+    }
+
+    function hasPurchaseFields() {
+      return request.resource.data.keys().hasOnly([
+        'supplierId',
+        'jobId',
+        'category',
+        'description',
+        'purchaseDate',
+        'month',
+        'amount',
+        'vatAmount',
+        'paid',
+        'attachmentPath',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.supplierId is string
+      && request.resource.data.supplierId.size() > 0
+      && request.resource.data.jobId is string
+      && request.resource.data.category is string
+      && request.resource.data.category.size() > 0
+      && request.resource.data.description is string
+      && request.resource.data.description.size() > 0
+      && request.resource.data.purchaseDate is string
+      && request.resource.data.month is string
+      && request.resource.data.amount is number
+      && request.resource.data.vatAmount is number
+      && request.resource.data.paid is bool
+      && request.resource.data.attachmentPath is string
+      && hasAuditFields();
+    }
+
+    function hasReceiptFields() {
+      return request.resource.data.keys().hasOnly([
+        'receiptDate',
+        'reference',
+        'customerId',
+        'amount',
+        'allocations',
+        'notes',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.receiptDate is string
+      && request.resource.data.reference is string
+      && request.resource.data.reference.size() > 0
+      && request.resource.data.customerId is string
+      && request.resource.data.customerId.size() > 0
+      && request.resource.data.amount is number
+      && request.resource.data.amount > 0
+      && request.resource.data.allocations is list
+      && request.resource.data.allocations.size() > 0
+      && request.resource.data.notes is string
+      && hasAuditFields();
+    }
+
+    function hasExpenseCategoryFields() {
+      return request.resource.data.keys().hasOnly([
+        'name',
+        'createdAt',
+        'updatedAt'
+      ])
+      && request.resource.data.name is string
+      && request.resource.data.name.size() > 0
+      && hasAuditFields();
+    }
+
+    function hasNumberSequenceFields() {
+      return request.resource.data.keys().hasOnly([
+        'nextNumber',
+        'updatedAt'
+      ])
+      && request.resource.data.nextNumber is number
+      && request.resource.data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow read, write: if false;
+
+      match /companies/{companyId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && hasCompanyFields();
+
+        match /customers/{recordId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasContactFields();
+        }
+
+        match /suppliers/{recordId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasContactFields();
+        }
+
+        match /jobs/{recordId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasJobFields();
+        }
+
+        match /documents/{recordId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasDocumentFields();
+        }
+
+        match /purchases/{recordId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasPurchaseFields();
+        }
+
+        match /receipts/{recordId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasReceiptFields();
+        }
+
+        match /expenseCategories/{recordId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasExpenseCategoryFields();
+        }
+
+        match /numberSequences/{sequenceId} {
+          allow read, delete: if isOwner(userId);
+          allow create, update: if isOwner(userId) && hasNumberSequenceFields();
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,408 @@
+@import "tailwindcss";
+
+@plugin "tailwindcss-animate";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+    --font-geist-sans:
+        Arial, Helvetica, ui-sans-serif, system-ui, sans-serif;
+    --font-geist-mono:
+        "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.325);
+    --destructive-foreground: oklch(0.577 0.245 27.325);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: oklch(0.6 0.118 184.704);
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+    --radius: 0.625rem;
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.145 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.145 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
+    --border: oklch(0.269 0 0);
+    --input: oklch(0.269 0 0);
+    --ring: oklch(0.439 0 0);
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: oklch(0.696 0.17 162.48);
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.269 0 0);
+    --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+.accounting-document {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 15mm 15mm 13mm;
+    background: #fff;
+    color: #141a17;
+    box-shadow: 0 10px 38px rgb(17 30 23 / 15%);
+    font-family: Arial, sans-serif;
+    font-size: 9pt;
+}
+
+.accounting-document__header {
+    display: grid;
+    grid-template-columns: 1.1fr 1.05fr 1.7fr 1.05fr;
+    gap: 5mm;
+    align-items: start;
+    padding-bottom: 7mm;
+    border-bottom: 1px solid #1c241f;
+}
+
+.accounting-document__address strong,
+.accounting-document__address span {
+    display: block;
+    margin-bottom: 1.5mm;
+}
+
+.accounting-document__brand {
+    min-height: 17mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.accounting-document__brand img {
+    max-width: 45mm;
+    max-height: 17mm;
+    object-fit: contain;
+}
+
+.accounting-document__brand b {
+    font-family: Georgia, serif;
+    font-size: 22pt;
+    font-style: italic;
+    line-height: 0.8;
+    letter-spacing: -2px;
+}
+
+.accounting-document__brand strong {
+    margin-top: 2mm;
+    font-family: Georgia, serif;
+    font-size: 10pt;
+    font-style: italic;
+}
+
+.accounting-document__contact,
+.accounting-document__meta {
+    margin: 0;
+}
+
+.accounting-document__contact div,
+.accounting-document__meta div {
+    min-height: 5mm;
+    display: grid;
+    grid-template-columns: 16mm 1fr;
+    gap: 1.5mm;
+}
+
+.accounting-document__meta div {
+    grid-template-columns: 10mm 1fr;
+}
+
+.accounting-document__contact dt,
+.accounting-document__meta dt {
+    font-weight: 700;
+}
+
+.accounting-document__contact dd,
+.accounting-document__meta dd {
+    margin: 0;
+    font-size: 7.2pt;
+    white-space: nowrap;
+}
+
+.accounting-document__customer-band {
+    min-height: 35mm;
+    padding: 5mm 1mm;
+    border-bottom: 1px solid #1c241f;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12mm;
+}
+
+.accounting-document__customer-band span {
+    display: block;
+    margin-bottom: 2mm;
+    color: #555d58;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.accounting-document__customer-band strong {
+    display: block;
+    margin-bottom: 2mm;
+    font-size: 10pt;
+}
+
+.accounting-document__customer-band p {
+    margin: 0;
+    line-height: 1.45;
+    white-space: pre-line;
+}
+
+.accounting-document__title {
+    position: relative;
+    min-height: 19mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accounting-document__title h1 {
+    margin: 0;
+    font-family: Georgia, serif;
+    font-size: 24pt;
+    font-style: italic;
+    font-weight: 400;
+}
+
+.accounting-document__title > span {
+    position: absolute;
+    right: 0;
+    font-size: 8pt;
+}
+
+.accounting-document__customer-meta {
+    padding: 3mm 0 5mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4mm;
+}
+
+.accounting-document__customer-meta span,
+.accounting-document__customer-meta strong {
+    display: block;
+}
+
+.accounting-document__customer-meta span {
+    margin-bottom: 1.5mm;
+    color: #616964;
+    font-size: 7pt;
+}
+
+.accounting-document__customer-meta strong {
+    font-size: 8pt;
+}
+
+.accounting-document__items {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.accounting-document__items th {
+    padding: 3mm 2mm;
+    border-top: 1px solid #202722;
+    border-bottom: 1px solid #202722;
+    color: #4f5752;
+    font-size: 7pt;
+    letter-spacing: 0.04em;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.accounting-document__items th:first-child,
+.accounting-document__items td:first-child {
+    text-align: left;
+}
+
+.accounting-document__items td {
+    padding: 3.5mm 2mm;
+    border-bottom: 1px solid #d9ddda;
+    text-align: right;
+}
+
+.accounting-document__summary {
+    min-height: 36mm;
+    margin-top: 8mm;
+    display: grid;
+    grid-template-columns: 1fr 64mm;
+    gap: 12mm;
+    align-items: start;
+}
+
+.accounting-document__summary dl {
+    margin: 0;
+    border: 1px solid #303732;
+}
+
+.accounting-document__summary dl div {
+    min-height: 8mm;
+    padding: 0 4mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.accounting-document__summary dt {
+    font-weight: 700;
+}
+
+.accounting-document__summary dd {
+    margin: 0;
+}
+
+.accounting-document__summary .total,
+.accounting-document__summary .balance {
+    border-top: 1px solid #303732;
+    font-size: 10pt;
+}
+
+.accounting-document__summary .balance {
+    background: #f0f3f1;
+}
+
+.accounting-document__footer {
+    margin-top: 12mm;
+    padding-top: 6mm;
+    border-top: 1px solid #202722;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12mm;
+}
+
+.accounting-document__footer h2 {
+    margin-bottom: 3mm;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.accounting-document__footer p {
+    margin: 0 0 1.4mm;
+    color: #3f4742;
+    font-size: 7.5pt;
+    line-height: 1.35;
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    #accounting-print-document,
+    #accounting-print-document * {
+        visibility: visible !important;
+    }
+
+    #accounting-print-document {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0;
+        box-shadow: none;
+    }
+}
