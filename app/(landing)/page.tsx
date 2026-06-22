@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Calculator, LockKeyhole } from "lucide-react";
 
 import { EmailPasswordSignInForm } from "@/components/auth/EmailPasswordSignInForm";
+import { appConfig } from "@/lib/app-config";
 import { getCurrentUser } from "@/services/auth";
 
 export default async function LandingPage() {
@@ -21,10 +22,10 @@ export default async function LandingPage() {
                         </span>
                         <div>
                             <p className="text-sm font-semibold">
-                                AK Accounting
+                                {appConfig.name}
                             </p>
                             <p className="text-xs text-zinc-400">
-                                South African bookkeeping MVP
+                                {appConfig.tagline}
                             </p>
                         </div>
                     </div>

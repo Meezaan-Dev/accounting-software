@@ -94,6 +94,10 @@ export const DocumentPreview = forwardRef<
                 </dl>
                 <dl className="accounting-document__meta">
                     <div>
+                        <dt>Reference</dt>
+                        <dd>{document.reference || "—"}</dd>
+                    </div>
+                    <div>
                         <dt>Date</dt>
                         <dd>{formatDate(document.issueDate)}</dd>
                     </div>
@@ -228,7 +232,7 @@ export const DocumentPreview = forwardRef<
                             </p>
                             <p>
                                 {company.bankReference ||
-                                    "Use the document number as payment reference"}
+                                    "Use the document reference as payment reference"}
                             </p>
                         </>
                     ) : (

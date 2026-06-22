@@ -58,6 +58,7 @@ export type CompanyProfile = {
     branchCode: string;
     accountType: string;
     bankReference: string;
+    documentReferencePrefix: string;
     defaultQuotationTerms: string;
     defaultInvoiceTerms: string;
     createdAt: Timestamp | null;
@@ -125,6 +126,7 @@ export type FinancialDocument = {
     customerId: string;
     jobId: string;
     documentNumber: string;
+    reference: string;
     issueDate: string;
     dueDate: string;
     expiryDate: string;
@@ -425,6 +427,9 @@ export function subscribeToAccountingData(
                             branchCode: normalizeString(data.branchCode),
                             accountType: normalizeString(data.accountType),
                             bankReference: normalizeString(data.bankReference),
+                            documentReferencePrefix:
+                                normalizeString(data.documentReferencePrefix) ||
+                                "786",
                             defaultQuotationTerms: normalizeTerms(
                                 data.defaultQuotationTerms
                             ),
@@ -510,6 +515,7 @@ export function subscribeToAccountingData(
                             documentNumber: normalizeString(
                                 data.documentNumber
                             ),
+                            reference: normalizeString(data.reference),
                             issueDate: normalizeString(data.issueDate),
                             dueDate: normalizeString(data.dueDate),
                             expiryDate: normalizeString(data.expiryDate),
@@ -771,7 +777,8 @@ export async function createJob(
 export async function createFinancialDocument(
     uid: string,
     companyId: string,
-    input: DocumentInput
+    input: DocumentInput,
+    referencePrefix: string
 ) {
     const sequenceRef = doc(
         companyCollection(uid, companyId, "numberSequences"),
@@ -780,9 +787,17 @@ export async function createFinancialDocument(
     const documentRef = doc(
         companyCollection(uid, companyId, "documents")
     );
+    const referenceSequenceRef = doc(
+        companyCollection(uid, companyId, "numberSequences"),
+        "document_reference"
+    );
 
     await runTransaction(getFirebaseDb(), async (transaction) => {
         const sequence = await transaction.get(sequenceRef);
+        const needsReference = !input.reference.trim();
+        const referenceSequence = needsReference
+            ? await transaction.get(referenceSequenceRef)
+            : null;
         const suggestedNumber = Number(
             input.documentNumber.split("-").pop()
         );
@@ -793,16 +808,33 @@ export async function createFinancialDocument(
             quotation: "QUO",
             sales_order: "SO",
             deposit_invoice: "DEP",
-            invoice: "786",
+            invoice: "INV",
         };
+        const normalizedReferencePrefix =
+            referencePrefix
+                .trim()
+                .replace(/[^a-zA-Z0-9]+/g, "-")
+                .replace(/^-+|-+$/g, "") || "REF";
+        const nextReferenceNumber =
+            normalizeNumber(referenceSequence?.data()?.nextNumber) || 1;
+        const reference = needsReference
+            ? `${normalizedReferencePrefix}-${String(nextReferenceNumber).padStart(4, "0")}`
+            : input.reference;
 
         transaction.set(sequenceRef, {
             nextNumber: nextNumber + 1,
             updatedAt: serverTimestamp(),
         });
+        if (needsReference) {
+            transaction.set(referenceSequenceRef, {
+                nextNumber: nextReferenceNumber + 1,
+                updatedAt: serverTimestamp(),
+            });
+        }
         transaction.set(documentRef, {
             ...input,
             documentNumber: `${prefix[input.type]}-${String(nextNumber).padStart(4, "0")}`,
+            reference,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
         });

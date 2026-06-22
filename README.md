@@ -1,7 +1,12 @@
-# AK Accounting
+# Accounting Workspace
 
 A Next.js App Router and Firebase accounting MVP for South African small
 business bookkeeping workflows.
+
+The product identity is independent from the companies managed inside it. Set
+`NEXT_PUBLIC_APP_NAME` and `NEXT_PUBLIC_APP_TAGLINE` to configure the app-level
+branding for a deployment. Each company keeps its own name, logo, registration,
+tax, contact, banking, and document settings.
 
 ## Included Flow
 
@@ -20,7 +25,8 @@ business bookkeeping workflows.
   removal, ZAR totals, and VAT-inclusive, VAT-exclusive, or no-VAT handling.
 - Quotation to sales order, and sales order to deposit/final invoice conversion.
 - Separate sequential document numbers (`QUO-0001`, `SO-0001`, `DEP-0001`, and
-  `786-0001`). Deleted numbers are never reused.
+  `INV-0001`) plus a company-wide reference such as `786-0001`. Converted
+  documents retain the source reference. Deleted numbers are never reused.
 - Finalized documents keep their assigned number and original company/customer
   snapshots when edited. Deleting a document also removes stale conversion
   links and its receipt allocations.
@@ -79,11 +85,13 @@ domains**.
 For local Firebase emulators, keep these values in `.env.local`:
 
 ```env
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-ak-accounting
-FIREBASE_ADMIN_PROJECT_ID=demo-ak-accounting
+NEXT_PUBLIC_APP_NAME=Accounting Workspace
+NEXT_PUBLIC_APP_TAGLINE=Multi-company accounting
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=demo-accounting-workspace
+FIREBASE_ADMIN_PROJECT_ID=demo-accounting-workspace
 NEXT_PUBLIC_USE_FIREBASE_EMULATORS=true
 FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099
-GCLOUD_PROJECT=demo-ak-accounting
+GCLOUD_PROJECT=demo-accounting-workspace
 ```
 
 Use two terminals:

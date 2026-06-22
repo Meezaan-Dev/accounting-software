@@ -2,7 +2,7 @@ WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
 WARNING: sun.misc.Unsafe::objectFieldOffset has been called by io.netty.util.internal.PlatformDependent0$4 (file:/Users/mezaandavids/.cache/firebase/emulators/cloud-firestore-emulator-v1.19.8.jar)
 WARNING: Please consider reporting this to the maintainers of class io.netty.util.internal.PlatformDependent0$4
 WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
-Jun 22, 2026 9:15:05 AM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
+Jun 22, 2026 12:02:03 PM com.google.cloud.datastore.emulator.firestore.websocket.WebSocketServer start
 INFO: Started WebSocket server on ws://127.0.0.1:9150
 API endpoint: http://127.0.0.1:8080
 If you are using a library that supports the FIRESTORE_EMULATOR_HOST environment variable, run:
@@ -16,23 +16,23 @@ If you are running a Firestore in Datastore Mode project, run:
 Note: Support for Datastore Mode is in preview. If you encounter any bugs please file at https://github.com/firebase/firebase-tools/issues.
 Dev App Server is now running.
 
-Jun 22, 2026 9:15:06 AM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+Jun 22, 2026 12:02:04 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
 INFO: Detected non-HTTP/2 connection.
-Jun 22, 2026 9:15:06 AM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+Jun 22, 2026 12:02:04 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
 INFO: Detected HTTP/2 connection.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:06 AM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:04 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
 INFO: Detected non-HTTP/2 connection.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:06 AM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:04 PM io.gapi.emulators.netty.HttpVersionRoutingHandler channelRead
 INFO: Detected HTTP/2 connection.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:06 AM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:05 PM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
 WARNING: Operation failed: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 com.google.cloud.datastore.core.exception.DatastoreException: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:121)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:318)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:295)
@@ -59,18 +59,18 @@ false for 'create' @ L255, false for 'update' @ L255
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1516)
 
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:07 AM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:05 PM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
 WARNING: Operation failed: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 com.google.cloud.datastore.core.exception.DatastoreException: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:121)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:318)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:295)
@@ -97,18 +97,18 @@ false for 'create' @ L255, false for 'update' @ L255
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1516)
 
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:07 AM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:05 PM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
 WARNING: Operation failed: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 com.google.cloud.datastore.core.exception.DatastoreException: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:121)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:318)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:295)
@@ -135,12 +135,12 @@ false for 'create' @ L255, false for 'update' @ L255
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1516)
 
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:07 AM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:05 PM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
 WARNING: Operation failed: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 com.google.cloud.datastore.core.exception.DatastoreException: 
-false for 'create' @ L255, false for 'update' @ L255
+false for 'create' @ L262, false for 'update' @ L262
 	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:121)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:318)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:295)
@@ -167,12 +167,12 @@ false for 'create' @ L255, false for 'update' @ L255
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1516)
 
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:07 AM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:05 PM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
 WARNING: Operation failed: 
-false for 'create' @ L259, false for 'update' @ L259
+false for 'create' @ L266, false for 'update' @ L266
 com.google.cloud.datastore.core.exception.DatastoreException: 
-false for 'create' @ L259, false for 'update' @ L259
+false for 'create' @ L266, false for 'update' @ L266
 	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:121)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:318)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:295)
@@ -199,12 +199,12 @@ false for 'create' @ L259, false for 'update' @ L259
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1516)
 
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:07 AM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:05 PM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
 WARNING: Operation failed: 
-false for 'create' @ L274, false for 'update' @ L274
+false for 'create' @ L281, false for 'update' @ L281
 com.google.cloud.datastore.core.exception.DatastoreException: 
-false for 'create' @ L274, false for 'update' @ L274
+false for 'create' @ L281, false for 'update' @ L281
 	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:121)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:318)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:295)
@@ -231,12 +231,12 @@ false for 'create' @ L274, false for 'update' @ L274
 	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)
 	at java.base/java.lang.Thread.run(Thread.java:1516)
 
-Multiple projectIds are not recommended in single project mode. Requested project ID demo-ak-accounting, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
-Jun 22, 2026 9:15:07 AM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
+Multiple projectIds are not recommended in single project mode. Requested project ID demo-accounting-workspace, but the emulator is configured for accounting-system-aefb4. To opt-out of single project mode add/set the '"singleProjectMode": false' property in the firebase.json emulators config.
+Jun 22, 2026 12:02:05 PM com.google.cloud.datastore.emulator.impl.util.WrappedStreamObserver onError
 WARNING: Operation failed: 
-false for 'create' @ L284, false for 'update' @ L284
+false for 'create' @ L291, false for 'update' @ L291
 com.google.cloud.datastore.core.exception.DatastoreException: 
-false for 'create' @ L284, false for 'update' @ L284
+false for 'create' @ L291, false for 'update' @ L291
 	at com.google.cloud.datastore.core.exception.DatastoreException$Builder.build(DatastoreException.java:121)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.verboseError(DefaultEmulatorRulesAuthorizer.java:318)
 	at com.google.cloud.datastore.emulator.impl.rules.DefaultEmulatorRulesAuthorizer.withVerboseErrors(DefaultEmulatorRulesAuthorizer.java:295)

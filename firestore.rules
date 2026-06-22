@@ -27,6 +27,7 @@ service cloud.firestore {
         'branchCode',
         'accountType',
         'bankReference',
+        'documentReferencePrefix',
         'defaultQuotationTerms',
         'defaultInvoiceTerms',
         'createdAt',
@@ -53,6 +54,9 @@ service cloud.firestore {
         || request.resource.data.accountType is string)
       && (!('bankReference' in request.resource.data)
         || request.resource.data.bankReference is string)
+      && (!('documentReferencePrefix' in request.resource.data)
+        || (request.resource.data.documentReferencePrefix is string
+          && request.resource.data.documentReferencePrefix.size() > 0))
       && request.resource.data.defaultQuotationTerms is string
       && request.resource.data.defaultInvoiceTerms is string
       && hasAuditFields();
@@ -106,6 +110,7 @@ service cloud.firestore {
         'customerId',
         'jobId',
         'documentNumber',
+        'reference',
         'issueDate',
         'dueDate',
         'expiryDate',
@@ -137,6 +142,8 @@ service cloud.firestore {
       && request.resource.data.jobId is string
       && request.resource.data.documentNumber is string
       && request.resource.data.documentNumber.size() > 0
+      && (!('reference' in request.resource.data)
+        || request.resource.data.reference is string)
       && request.resource.data.issueDate is string
       && request.resource.data.dueDate is string
       && (!('expiryDate' in request.resource.data)

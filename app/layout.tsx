@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+
+import { appConfig } from "@/lib/app-config";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "AK Accounting",
+    title: appConfig.name,
     description:
         "A Firebase-backed South African accounting MVP for companies, customers, documents, purchases, receipts, and reports.",
     keywords: [
@@ -22,10 +25,10 @@ export const metadata: Metadata = {
     openGraph: {
         type: "website",
         locale: "en_ZA",
-        title: "AK Accounting",
+        title: appConfig.name,
         description:
             "A Firebase-backed South African accounting MVP for practical bookkeeping workflows.",
-        siteName: "AK Accounting",
+        siteName: appConfig.name,
     },
 };
 

@@ -16,7 +16,7 @@ import {
     updateDoc,
 } from "firebase/firestore";
 
-const projectId = "demo-ak-accounting";
+const projectId = "demo-accounting-workspace";
 const companyPath = "users/alice/companies/company-a";
 let testEnvironment;
 
@@ -40,7 +40,8 @@ function validCompany(overrides = {}) {
         accountNumber: "123456789",
         branchCode: "250655",
         accountType: "Cheque",
-        bankReference: "Use the invoice number",
+        bankReference: "Use the document reference",
+        documentReferencePrefix: "786",
         defaultQuotationTerms: "Valid for 14 days.",
         defaultInvoiceTerms: "Payment due in 7 days.",
         ...audit(),
@@ -80,6 +81,7 @@ function validDocument(overrides = {}) {
         customerId: "customer-a",
         jobId: "job-a",
         documentNumber: "786-0001",
+        reference: "786-0001",
         issueDate: "2026-06-17",
         dueDate: "2026-06-24",
         expiryDate: "",

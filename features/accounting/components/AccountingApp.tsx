@@ -27,6 +27,7 @@ import {
 import { SignOutButton } from "@/components/auth/SignOutButton";
 import { Button } from "@/components/ui/button";
 import { DocumentPreviewDialog } from "@/features/accounting/components/DocumentPreview";
+import { appConfig } from "@/lib/app-config";
 import { getFirebaseAuth } from "@/services/firebase/client";
 import { prepareCompanyLogo } from "@/services/company-logo";
 import {
@@ -165,7 +166,8 @@ const defaultCompanyInput: CompanyInput = {
     accountNumber: "",
     branchCode: "",
     accountType: "",
-    bankReference: "Use the document number as payment reference",
+    bankReference: "Use the document reference as payment reference",
+    documentReferencePrefix: "786",
     defaultQuotationTerms: DEFAULT_DOCUMENT_TERMS,
     defaultInvoiceTerms: DEFAULT_DOCUMENT_TERMS,
 };
@@ -218,7 +220,7 @@ function suggestDocumentNumber(
         quotation: "QUO",
         sales_order: "SO",
         deposit_invoice: "DEP",
-        invoice: "786",
+        invoice: "INV",
     };
     const highest = documents
         .filter((document) => document.type === type)
@@ -362,10 +364,10 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
                             </span>
                             <span>
                                 <span className="block font-semibold">
-                                    AK Accounting
+                                    {appConfig.name}
                                 </span>
                                 <span className="block text-xs text-muted-foreground">
-                                    Firebase MVP
+                                    {appConfig.tagline}
                                 </span>
                             </span>
                         </Link>
@@ -620,7 +622,10 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
                                                     type,
                                                     data.documents
                                                 )
-                                            )
+                                            ),
+                                            activeCompany
+                                                ?.documentReferencePrefix ??
+                                                "786"
                                         )
                                 )
                             }
@@ -629,7 +634,9 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
                                     createFinancialDocument(
                                         uid,
                                         requireCompany(),
-                                        input
+                                        input,
+                                        activeCompany
+                                            ?.documentReferencePrefix ?? "786"
                                     )
                                 )
                             }
@@ -1164,6 +1171,18 @@ function CompaniesSection({
                             value={draft.bankReference}
                         />
                     </Field>
+                    <Field label="Document reference prefix">
+                        <TextInput
+                            onChange={(event) =>
+                                update(
+                                    "documentReferencePrefix",
+                                    event.target.value
+                                )
+                            }
+                            required
+                            value={draft.documentReferencePrefix}
+                        />
+                    </Field>
                     <Field label="Address">
                         <TextArea
                             onChange={(event) =>
@@ -1350,6 +1369,7 @@ function toCompanyInput(company: CompanyProfile): CompanyInput {
         branchCode: company.branchCode,
         accountType: company.accountType,
         bankReference: company.bankReference,
+        documentReferencePrefix: company.documentReferencePrefix,
         defaultQuotationTerms: company.defaultQuotationTerms,
         defaultInvoiceTerms: company.defaultInvoiceTerms,
     };
@@ -1754,6 +1774,7 @@ function DocumentsSection({
                             documentNumber:
                                 editing?.documentNumber ??
                                 suggestDocumentNumber(type, documents),
+                            reference: editing?.reference ?? "",
                             issueDate,
                             dueDate,
                             expiryDate: type === "quotation" ? expiryDate : "",
@@ -2063,6 +2084,7 @@ function DocumentsSection({
                 <Table
                     headers={[
                         "Number",
+                        "Reference",
                         "Type",
                         "Customer",
                         "Total",
@@ -2072,6 +2094,7 @@ function DocumentsSection({
                     ]}
                     rows={documents.map((document) => [
                         document.documentNumber,
+                        document.reference || "—",
                         getDocumentLabel(document.type),
                         customerName(customers, document.customerId),
                         formatMoney(document.grandTotal),
@@ -2252,6 +2275,7 @@ function convertDocument(
         customerId: source.customerId,
         jobId: source.jobId,
         documentNumber,
+        reference: source.reference,
         issueDate: today,
         dueDate: today,
         expiryDate: "",
