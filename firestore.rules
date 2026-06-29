@@ -104,6 +104,56 @@ service cloud.firestore {
       && hasAuditFields();
     }
 
+    function hasCompanySnapshotFields(snapshot) {
+      return snapshot.keys().hasOnly([
+        'name',
+        'registrationNumber',
+        'vatNumber',
+        'address',
+        'email',
+        'phone',
+        'website',
+        'logoUrl',
+        'bankName',
+        'accountHolder',
+        'accountNumber',
+        'branchCode',
+        'accountType',
+        'bankReference'
+      ])
+      && snapshot.name is string
+      && snapshot.registrationNumber is string
+      && snapshot.vatNumber is string
+      && snapshot.address is string
+      && snapshot.email is string
+      && snapshot.phone is string
+      && snapshot.website is string
+      && snapshot.logoUrl is string
+      && snapshot.bankName is string
+      && snapshot.accountHolder is string
+      && snapshot.accountNumber is string
+      && snapshot.branchCode is string
+      && snapshot.accountType is string
+      && snapshot.bankReference is string;
+    }
+
+    function hasCustomerSnapshotFields(snapshot) {
+      return snapshot.keys().hasOnly([
+        'name',
+        'companyName',
+        'email',
+        'phone',
+        'vatNumber',
+        'address'
+      ])
+      && snapshot.name is string
+      && snapshot.companyName is string
+      && snapshot.email is string
+      && snapshot.phone is string
+      && snapshot.vatNumber is string
+      && snapshot.address is string;
+    }
+
     function hasDocumentFields() {
       return request.resource.data.keys().hasOnly([
         'type',
@@ -168,10 +218,12 @@ service cloud.firestore {
       && request.resource.data.termsSnapshot is string
       && (!('companySnapshot' in request.resource.data)
         || request.resource.data.companySnapshot == null
-        || request.resource.data.companySnapshot is map)
+        || (request.resource.data.companySnapshot is map
+          && hasCompanySnapshotFields(request.resource.data.companySnapshot)))
       && (!('customerSnapshot' in request.resource.data)
         || request.resource.data.customerSnapshot == null
-        || request.resource.data.customerSnapshot is map)
+        || (request.resource.data.customerSnapshot is map
+          && hasCustomerSnapshotFields(request.resource.data.customerSnapshot)))
       && (!('finalizedAt' in request.resource.data)
         || request.resource.data.finalizedAt is string)
       && request.resource.data.linkedSourceIds is list

@@ -112,6 +112,46 @@ function validDocument(overrides = {}) {
     };
 }
 
+function validCompanySnapshot(overrides = {}) {
+    return {
+        name: "Amandla Kitchens",
+        registrationNumber: "2024/123456/07",
+        vatNumber: "4123456789",
+        address: "Cape Town",
+        email: "accounts@example.com",
+        phone: "+27 21 000 0000",
+        website: "https://example.com",
+        logoUrl: "",
+        bankName: "FNB",
+        accountHolder: "Amandla Kitchens",
+        accountNumber: "123456789",
+        branchCode: "250655",
+        accountType: "Cheque",
+        bankReference: "Use the document reference",
+        ...overrides,
+    };
+}
+
+function validCustomerSnapshot(overrides = {}) {
+    return {
+        name: "Naledi Mokoena",
+        companyName: "Naledi Projects",
+        email: "naledi@example.com",
+        phone: "+27 82 000 0000",
+        vatNumber: "",
+        address: "Johannesburg",
+        ...overrides,
+    };
+}
+
+function validNumberSequence(overrides = {}) {
+    return {
+        nextNumber: 2,
+        updatedAt: Timestamp.now(),
+        ...overrides,
+    };
+}
+
 function validPurchase(overrides = {}) {
     return {
         supplierId: "supplier-a",
@@ -181,6 +221,29 @@ describe("accounting Firestore rules", () => {
             })
         );
         await assertSucceeds(deleteDoc(company));
+    });
+
+    test("allows the owner to update website and banking profile fields", async () => {
+        const db = testEnvironment.authenticatedContext("alice").firestore();
+        const company = doc(db, companyPath);
+
+        await assertSucceeds(setDoc(company, validCompany()));
+        await assertSucceeds(
+            updateDoc(company, {
+                website: "https://amandla.example",
+                accountHolder: "Amandla Kitchens Pty Ltd",
+                accountType: "Business Cheque",
+                updatedAt: Timestamp.now(),
+            })
+        );
+
+        const snapshot = await assertSucceeds(getDoc(company));
+        assert.equal(snapshot.data().website, "https://amandla.example");
+        assert.equal(
+            snapshot.data().accountHolder,
+            "Amandla Kitchens Pty Ltd"
+        );
+        assert.equal(snapshot.data().accountType, "Business Cheque");
     });
 
     test("denies access to another user's company", async () => {
@@ -259,6 +322,67 @@ describe("accounting Firestore rules", () => {
         await assertSucceeds(deleteDoc(documentReference));
     });
 
+    test("allows owner document creation flow with number sequences and finalized snapshots", async () => {
+        const db = testEnvironment.authenticatedContext("alice").firestore();
+
+        await assertSucceeds(setDoc(doc(db, companyPath), validCompany()));
+        await assertSucceeds(
+            setDoc(
+                doc(db, `${companyPath}/numberSequences/invoice`),
+                validNumberSequence()
+            )
+        );
+        await assertSucceeds(
+            setDoc(
+                doc(db, `${companyPath}/numberSequences/document_reference`),
+                validNumberSequence({ nextNumber: 8 })
+            )
+        );
+        await assertSucceeds(
+            setDoc(
+                doc(db, `${companyPath}/documents/invoice-finalized`),
+                validDocument({
+                    documentNumber: "INV-0002",
+                    reference: "786-0008",
+                    status: "sent",
+                    companySnapshot: validCompanySnapshot(),
+                    customerSnapshot: validCustomerSnapshot(),
+                    finalizedAt: "2026-06-29T10:00:00.000Z",
+                })
+            )
+        );
+    });
+
+    test("denies another user number sequence and finalized document writes", async () => {
+        const bobDb = testEnvironment.authenticatedContext("bob").firestore();
+
+        await assertFails(
+            setDoc(
+                doc(bobDb, `${companyPath}/numberSequences/invoice`),
+                validNumberSequence()
+            )
+        );
+        await assertFails(
+            setDoc(
+                doc(bobDb, `${companyPath}/numberSequences/document_reference`),
+                validNumberSequence({ nextNumber: 8 })
+            )
+        );
+        await assertFails(
+            setDoc(
+                doc(bobDb, `${companyPath}/documents/invoice-finalized`),
+                validDocument({
+                    documentNumber: "INV-0002",
+                    reference: "786-0008",
+                    status: "sent",
+                    companySnapshot: validCompanySnapshot(),
+                    customerSnapshot: validCustomerSnapshot(),
+                    finalizedAt: "2026-06-29T10:00:00.000Z",
+                })
+            )
+        );
+    });
+
     test("rejects malformed accounting records and unexpected fields", async () => {
         const db = testEnvironment.authenticatedContext("alice").firestore();
 
@@ -281,6 +405,16 @@ describe("accounting Firestore rules", () => {
             setDoc(
                 doc(db, `${companyPath}/documents/invoice-a`),
                 validDocument({ type: "credit_note" })
+            )
+        );
+        await assertFails(
+            setDoc(
+                doc(db, `${companyPath}/documents/invoice-finalized`),
+                validDocument({
+                    companySnapshot: { name: "Amandla Kitchens" },
+                    customerSnapshot: validCustomerSnapshot(),
+                    finalizedAt: "2026-06-29T10:00:00.000Z",
+                })
             )
         );
         await assertFails(

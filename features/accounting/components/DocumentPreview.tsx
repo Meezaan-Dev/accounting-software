@@ -37,6 +37,11 @@ function lineTotal(line: FinancialDocument["lines"][number]) {
     );
 }
 
+function getDocumentPreviewLabel(document: FinancialDocument) {
+    const prefix = document.reference.trim().split("-")[0] || "786";
+    return `${prefix}-${document.documentNumber}`;
+}
+
 type CompanyView = CompanyProfile | CompanyDocumentSnapshot;
 type CustomerView = ContactRecord | CustomerDocumentSnapshot;
 
@@ -49,6 +54,10 @@ export const DocumentPreview = forwardRef<
     }
 >(({ company, customer, document }, ref) => {
     const customerDisplayName = customer.companyName || customer.name;
+    const addressLines = company.address
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean);
     const terms = document.termsSnapshot
         .split("\n")
         .map((term) => term.trim())
@@ -59,27 +68,29 @@ export const DocumentPreview = forwardRef<
     return (
         <div className="accounting-document" id="accounting-print-document" ref={ref}>
             <header className="accounting-document__header">
-                <div className="accounting-document__address">
-                    <strong>{company.address.split("\n")[0]}</strong>
-                    {company.address
-                        .split("\n")
-                        .slice(1)
-                        .map((line) => <span key={line}>{line}</span>)}
-                </div>
-                <div className="accounting-document__brand">
+                <div className="accounting-document__company">
                     {company.logoUrl ? (
                         <Image
                             alt={company.name}
                             height={70}
+                            className="accounting-document__company-logo"
                             src={company.logoUrl}
                             unoptimized
                             width={180}
                         />
-                    ) : (
-                        <>
-                            <strong>{company.name}</strong>
-                        </>
-                    )}
+                    ) : null}
+                    <strong className="accounting-document__company-name">
+                        {company.name}
+                    </strong>
+                    <div className="accounting-document__address">
+                        {addressLines.length > 0 ? (
+                            addressLines.map((line) => (
+                                <span key={line}>{line}</span>
+                            ))
+                        ) : (
+                            <span>Address not set</span>
+                        )}
+                    </div>
                 </div>
                 <dl className="accounting-document__contact">
                     <div>
@@ -89,8 +100,18 @@ export const DocumentPreview = forwardRef<
                         <dt>VAT Reg.</dt>
                         <dd>{company.vatNumber || "Not registered"}</dd>
                     </div>
-                    <div><dt>Email</dt><dd>{company.email || "—"}</dd></div>
-                    <div><dt>Web</dt><dd>{company.website || "—"}</dd></div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd className="accounting-document__contact-value--nowrap">
+                            {company.email || "—"}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Web</dt>
+                        <dd className="accounting-document__contact-value--nowrap">
+                            {company.website || "—"}
+                        </dd>
+                    </div>
                 </dl>
                 <dl className="accounting-document__meta">
                     <div>
@@ -108,107 +129,109 @@ export const DocumentPreview = forwardRef<
                 </dl>
             </header>
 
-            <section className="accounting-document__customer-band">
-                <div>
-                    <span>Bill To</span>
-                    <strong>{customerDisplayName}</strong>
-                    <p>{customer.address}</p>
-                </div>
-                <div>
-                    <span>Deliver To</span>
-                    <strong>{customerDisplayName}</strong>
-                    <p>{customer.address}</p>
-                </div>
-            </section>
-
-            <section className="accounting-document__title">
-                <h1>{documentLabels[document.type]}</h1>
-                {document.type === "quotation" && document.expiryDate ? (
-                    <span>
-                        Valid until{" "}
-                        <strong>{formatDate(document.expiryDate)}</strong>
-                    </span>
-                ) : null}
-                {showsPaymentDue ? (
-                    <span>
-                        Payment due{" "}
-                        <strong>{formatDate(document.dueDate)}</strong>
-                    </span>
-                ) : null}
-            </section>
-
-            <section className="accounting-document__customer-meta">
-                <div>
-                    <span>Customer VAT Reg.</span>
-                    <strong>{customer.vatNumber || "—"}</strong>
-                </div>
-                <div>
-                    <span>Contact</span>
-                    <strong>{customer.name || "—"}</strong>
-                </div>
-                <div>
-                    <span>Email</span>
-                    <strong>{customer.email || "—"}</strong>
-                </div>
-                {document.linkedSourceIds.length > 0 ? (
+            <div className="accounting-document__body">
+                <section className="accounting-document__customer-band">
                     <div>
-                        <span>Linked records</span>
-                        <strong>{document.linkedSourceIds.length}</strong>
-                    </div>
-                ) : null}
-            </section>
-
-            <table className="accounting-document__items">
-                <thead>
-                    <tr>
-                        <th>Description</th><th>Quantity</th>
-                        <th>Unit Price</th><th>Discount</th><th>Amount</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {document.lines.map((line, index) => (
-                        <tr key={`${line.description}-${index}`}>
-                            <td>{line.description}</td>
-                            <td>{line.quantity}</td>
-                            <td>{formatMoney(line.unitPrice)}</td>
-                            <td>{line.discount}%</td>
-                            <td>{formatMoney(lineTotal(line))}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
-
-            <section className="accounting-document__summary">
-                <div />
-                <dl>
-                    <div>
-                        <dt>Subtotal</dt>
-                        <dd>{formatMoney(document.subtotal)}</dd>
+                        <span>Bill To</span>
+                        <strong>{customerDisplayName}</strong>
+                        <p>{customer.address}</p>
                     </div>
                     <div>
-                        <dt>VAT</dt>
-                        <dd>{formatMoney(document.vatTotal)}</dd>
+                        <span>Deliver To</span>
+                        <strong>{customerDisplayName}</strong>
+                        <p>{customer.address}</p>
                     </div>
-                    <div className="total">
-                        <dt>Total</dt>
-                        <dd>{formatMoney(document.grandTotal)}</dd>
-                    </div>
-                    {document.amountPaid > 0 ? (
-                        <>
-                            <div>
-                                <dt>Paid</dt>
-                                <dd>− {formatMoney(document.amountPaid)}</dd>
-                            </div>
-                            <div className="balance">
-                                <dt>Balance due</dt>
-                                <dd>
-                                    {formatMoney(document.amountOutstanding)}
-                                </dd>
-                            </div>
-                        </>
+                </section>
+
+                <section className="accounting-document__title">
+                    <h1>{documentLabels[document.type]}</h1>
+                    {document.type === "quotation" && document.expiryDate ? (
+                        <span>
+                            Valid until{" "}
+                            <strong>{formatDate(document.expiryDate)}</strong>
+                        </span>
                     ) : null}
-                </dl>
-            </section>
+                    {showsPaymentDue ? (
+                        <span>
+                            Payment due{" "}
+                            <strong>{formatDate(document.dueDate)}</strong>
+                        </span>
+                    ) : null}
+                </section>
+
+                <section className="accounting-document__customer-meta">
+                    <div>
+                        <span>Customer VAT Reg.</span>
+                        <strong>{customer.vatNumber || "—"}</strong>
+                    </div>
+                    <div>
+                        <span>Contact</span>
+                        <strong>{customer.name || "—"}</strong>
+                    </div>
+                    <div>
+                        <span>Email</span>
+                        <strong>{customer.email || "—"}</strong>
+                    </div>
+                    {document.linkedSourceIds.length > 0 ? (
+                        <div>
+                            <span>Linked records</span>
+                            <strong>{document.linkedSourceIds.length}</strong>
+                        </div>
+                    ) : null}
+                </section>
+
+                <table className="accounting-document__items">
+                    <thead>
+                        <tr>
+                            <th>Description</th><th>Quantity</th>
+                            <th>Unit Price</th><th>Discount</th><th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {document.lines.map((line, index) => (
+                            <tr key={`${line.description}-${index}`}>
+                                <td>{line.description}</td>
+                                <td>{line.quantity}</td>
+                                <td>{formatMoney(line.unitPrice)}</td>
+                                <td>{line.discount}%</td>
+                                <td>{formatMoney(lineTotal(line))}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+
+                <section className="accounting-document__summary">
+                    <div />
+                    <dl>
+                        <div>
+                            <dt>Subtotal</dt>
+                            <dd>{formatMoney(document.subtotal)}</dd>
+                        </div>
+                        <div>
+                            <dt>VAT</dt>
+                            <dd>{formatMoney(document.vatTotal)}</dd>
+                        </div>
+                        <div className="total">
+                            <dt>Total</dt>
+                            <dd>{formatMoney(document.grandTotal)}</dd>
+                        </div>
+                        {document.amountPaid > 0 ? (
+                            <>
+                                <div>
+                                    <dt>Paid</dt>
+                                    <dd>− {formatMoney(document.amountPaid)}</dd>
+                                </div>
+                                <div className="balance">
+                                    <dt>Balance due</dt>
+                                    <dd>
+                                        {formatMoney(document.amountOutstanding)}
+                                    </dd>
+                                </div>
+                            </>
+                        ) : null}
+                    </dl>
+                </section>
+            </div>
 
             <footer className="accounting-document__footer">
                 <div>
@@ -259,6 +282,7 @@ export function DocumentPreviewDialog({
 }) {
     const previewRef = useRef<HTMLDivElement>(null);
     const [exporting, setExporting] = useState(false);
+    const previewLabel = getDocumentPreviewLabel(document);
 
     async function download() {
         if (!previewRef.current) return;
@@ -269,7 +293,7 @@ export function DocumentPreviewDialog({
             );
             await downloadDocumentPdf(
                 previewRef.current,
-                document.documentNumber
+                previewLabel
             );
         } finally {
             setExporting(false);
@@ -278,7 +302,7 @@ export function DocumentPreviewDialog({
 
     return (
         <div
-            aria-label={`Preview ${document.documentNumber}`}
+            aria-label={`Preview ${previewLabel}`}
             aria-modal="true"
             className={
                 "fixed inset-0 z-50 grid place-items-center bg-black/65 " +
@@ -295,7 +319,7 @@ export function DocumentPreviewDialog({
             >
                 <header className="flex min-h-16 items-center gap-2 border-b px-4">
                     <strong className="text-sm">
-                        Preview {document.documentNumber}
+                        Preview {previewLabel}
                     </strong>
                     <span className="flex-1" />
                     <Button
