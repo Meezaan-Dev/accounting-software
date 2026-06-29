@@ -7,12 +7,15 @@ import { useRouter } from "next/navigation";
 import { FirebaseError } from "firebase/app";
 import { onAuthStateChanged } from "firebase/auth";
 import {
+    AlertCircle,
     Building2,
+    CheckCircle2,
     ClipboardList,
     Eye,
     FileText,
     FolderKanban,
     LayoutDashboard,
+    Loader2,
     Menu,
     Pencil,
     Plus,
@@ -22,6 +25,7 @@ import {
     Trash2,
     Upload,
     Users,
+    X,
 } from "lucide-react";
 
 import { SignOutButton } from "@/components/auth/SignOutButton";
@@ -69,6 +73,11 @@ type AccountingAppProps = {
     uid: string;
     email: string | null;
     section: AccountingSection;
+};
+
+type NotificationState = {
+    kind: "success" | "error";
+    message: string;
 };
 
 const emptyData: AccountingData = {
@@ -197,9 +206,18 @@ const defaultLine: DocumentLine = {
     vatRate: 15,
 };
 
-function getFriendlyError(error: unknown) {
+function getFriendlyError(
+    error: unknown,
+    options?: {
+        browserAuthMatchesSession?: boolean;
+    }
+) {
     if (error instanceof FirebaseError && error.code === "permission-denied") {
-        return "Firestore denied the operation. Check that you are signed in and security rules are deployed.";
+        if (options?.browserAuthMatchesSession) {
+            return "Firestore denied the operation. You are signed in, so the live Firestore security rules are likely stale or not deployed for this project.";
+        }
+
+        return "Firestore denied the operation. Check that you are signed in and that Firestore security rules are deployed.";
     }
 
     return error instanceof Error ? error.message : "Something went wrong.";
@@ -266,8 +284,23 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
     const [clientAuthReady, setClientAuthReady] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const [isSaving, setIsSaving] = useState(false);
-    const [notice, setNotice] = useState<string | null>(null);
-    const [error, setError] = useState<string | null>(null);
+    const [notification, setNotification] = useState<NotificationState | null>(
+        null
+    );
+
+    useEffect(() => {
+        if (!notification || notification.kind === "error") {
+            return;
+        }
+
+        const timeoutId = window.setTimeout(() => {
+            setNotification((current) =>
+                current?.message === notification.message ? null : current
+            );
+        }, 4000);
+
+        return () => window.clearTimeout(timeoutId);
+    }, [notification]);
 
     useEffect(() => {
         const unsubscribe = onAuthStateChanged(getFirebaseAuth(), (user) => {
@@ -286,9 +319,11 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
         if (clientAuthUid !== uid) {
             setData(emptyData);
             setIsLoading(false);
-            setError(
-                "Your secure session is active, but Firebase browser auth is not connected. Sign out, then sign in again so Firestore can use your account."
-            );
+            setNotification({
+                kind: "error",
+                message:
+                    "Your secure session is active, but Firebase browser auth is not connected. Sign out, then sign in again so Firestore can use your account.",
+            });
             return;
         }
 
@@ -299,10 +334,17 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
             (nextData) => {
                 setData(nextData);
                 setIsLoading(false);
-                setError(null);
+                setNotification((current) =>
+                    current?.kind === "error" ? null : current
+                );
             },
             (snapshotError) => {
-                setError(getFriendlyError(snapshotError));
+                setNotification({
+                    kind: "error",
+                    message: getFriendlyError(snapshotError, {
+                        browserAuthMatchesSession,
+                    }),
+                });
                 setIsLoading(false);
             }
         );
@@ -321,21 +363,29 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
     );
 
     const reports = useMemo(() => buildReports(data), [data]);
+    const browserAuthMatchesSession = clientAuthUid === uid;
 
     async function runAction(
         successMessage: string,
         action: () => Promise<void>
     ) {
         setIsSaving(true);
-        setError(null);
-        setNotice(null);
+        setNotification(null);
 
         try {
             await action();
-            setNotice(successMessage);
+            setNotification({
+                kind: "success",
+                message: successMessage,
+            });
             return true;
         } catch (caughtError) {
-            setError(getFriendlyError(caughtError));
+            setNotification({
+                kind: "error",
+                message: getFriendlyError(caughtError, {
+                    browserAuthMatchesSession,
+                }),
+            });
             return false;
         } finally {
             setIsSaving(false);
@@ -457,20 +507,6 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
                 </header>
 
                 <div className="space-y-6 p-4 sm:p-6">
-                    {notice ? (
-                        <div className="rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                            {notice}
-                        </div>
-                    ) : null}
-                    {error ? (
-                        <div
-                            className="rounded-md border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive"
-                            role="alert"
-                        >
-                            {error}
-                        </div>
-                    ) : null}
-
                     {isLoading ? (
                         <Panel>
                             <p className="text-sm text-muted-foreground">
@@ -750,7 +786,91 @@ export function AccountingApp({ uid, email, section }: AccountingAppProps) {
                         />
                     )}
                 </div>
+
+                <NotificationToast
+                    isSaving={isSaving}
+                    notification={notification}
+                    onDismiss={() => setNotification(null)}
+                />
             </main>
+        </div>
+    );
+}
+
+function NotificationToast({
+    isSaving,
+    notification,
+    onDismiss,
+}: {
+    isSaving: boolean;
+    notification: NotificationState | null;
+    onDismiss: () => void;
+}) {
+    if (!isSaving && !notification) {
+        return null;
+    }
+
+    return (
+        <div className="pointer-events-none fixed inset-x-4 bottom-4 z-50 flex flex-col items-end gap-3 sm:inset-x-auto sm:right-6 sm:w-full sm:max-w-sm">
+            {isSaving ? (
+                <div
+                    aria-live="polite"
+                    className="pointer-events-auto flex w-full items-start gap-3 rounded-xl border border-primary/20 bg-background/95 px-4 py-3 shadow-lg backdrop-blur"
+                    role="status"
+                >
+                    <Loader2 className="mt-0.5 size-4 animate-spin text-primary" />
+                    <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium text-foreground">
+                            Saving changes
+                        </p>
+                        <p className="text-sm text-muted-foreground">
+                            Your latest update is being written to Firestore.
+                        </p>
+                    </div>
+                </div>
+            ) : null}
+
+            {notification ? (
+                <div
+                    aria-live={notification.kind === "error" ? "assertive" : "polite"}
+                    className={`pointer-events-auto flex w-full items-start gap-3 rounded-xl border px-4 py-3 shadow-lg backdrop-blur ${
+                        notification.kind === "success"
+                            ? "border-emerald-200 bg-emerald-50/95 text-emerald-950"
+                            : "border-destructive/30 bg-background/95 text-foreground"
+                    }`}
+                    role={notification.kind === "error" ? "alert" : "status"}
+                >
+                    {notification.kind === "success" ? (
+                        <CheckCircle2 className="mt-0.5 size-4 text-emerald-600" />
+                    ) : (
+                        <AlertCircle className="mt-0.5 size-4 text-destructive" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium">
+                            {notification.kind === "success"
+                                ? "Saved successfully"
+                                : "Action failed"}
+                        </p>
+                        <p
+                            className={`text-sm ${
+                                notification.kind === "success"
+                                    ? "text-emerald-800"
+                                    : "text-muted-foreground"
+                            }`}
+                        >
+                            {notification.message}
+                        </p>
+                    </div>
+                    <button
+                        aria-label="Dismiss notification"
+                        className="rounded-md p-1 text-muted-foreground transition hover:bg-black/5 hover:text-foreground"
+                        onClick={onDismiss}
+                        type="button"
+                    >
+                        <X className="size-4" />
+                    </button>
+                </div>
+            ) : null}
         </div>
     );
 }
